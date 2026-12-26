@@ -30,7 +30,6 @@ public class InvSqrtBenchmark {
         System.out.println("=================================================");
         System.out.println();
 
-        // --- Warm-up (let JIT compile everything) ---
         System.out.println("[ Warming up JIT... ]");
         float[] warmF = new float[10_000];
         double[] warmD = new double[10_000];
@@ -62,7 +61,6 @@ public class InvSqrtBenchmark {
         float[] fArr = new float[BATCH_SIZE];
         double[] dArr = new double[BATCH_SIZE];
 
-        // --- Test Fast Inverse Square Root ---
         System.out.print("Testing FastInvSqrt ceiling... ");
         currentScale = 1.0;
         while (true) {
@@ -92,7 +90,6 @@ public class InvSqrtBenchmark {
         }
         System.out.printf("Reached limit at input value: %.2e%n", maxFastValue);
 
-        // --- Test Standard Math.sqrt ---
         System.out.print("Testing Math.sqrt ceiling...   ");
         currentScale = 1.0;
         while (true) {
@@ -122,7 +119,6 @@ public class InvSqrtBenchmark {
         System.out.printf("Reached limit at input value: %.2e%n", maxStdValue);
         System.out.println("------------------------------------------------------------------------\n");
 
-        // --- GRAPH VISUALIZER ---
         System.out.println("[ Visualizer: Largest Input Value Calculated in < 1 Second ]");
         System.out.println("(Values scaled logarithmically due to exponential size differences)");
         System.out.println();
